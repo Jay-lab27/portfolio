@@ -898,9 +898,14 @@
     if (scrollProgressFill) scrollProgressFill.style.width = `${Math.min(100, Math.max(0, pct))}%`;
 
     let activeId = sections[0] ? sections[0].id : 'overview';
-    const marker = window.scrollY + 180;
-    for (const sec of sections) {
-      if (sec.offsetTop <= marker) activeId = sec.id;
+    const atBottom = window.innerHeight + window.scrollY >= doc.scrollHeight - 40;
+    if (atBottom && sections.length) {
+      activeId = sections[sections.length - 1].id;
+    } else {
+      const marker = window.scrollY + 180;
+      for (const sec of sections) {
+        if (sec.offsetTop <= marker) activeId = sec.id;
+      }
     }
 
     navLinks.forEach((link) => {

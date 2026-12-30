@@ -857,6 +857,8 @@ button {
   background: var(--signal-soft);
   color: var(--signal);
   font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .matrix-widget {
@@ -2042,6 +2044,19 @@ button {
 
   .projects-grid {
     grid-template-columns: 1fr;
+  }
+
+  .filter-bar {
+    width: 100%;
+    border-radius: 18px;
+    justify-content: space-between;
+  }
+
+  .filter-pill {
+    padding: 6px 10px;
+    font-size: 10px;
+    flex: 1 1 auto;
+    justify-content: center;
   }
 
   .contact-console {
