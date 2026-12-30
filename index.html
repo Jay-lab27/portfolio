@@ -710,28 +710,13 @@
             </div>
           </div>
 
-          <!-- Skill Inspector Readout Panel -->
-          <aside class="os-card skill-inspector spotlight-card" data-reveal data-delay="100" aria-live="polite">
-            <div class="widget-head">
-              <span class="kicker"><span class="red-dot"></span>TOOL_NOTES</span>
-              <span class="mono-dim">LEARNING</span>
-            </div>
-            <div class="inspector-dial">
-              <svg viewBox="0 0 140 140" class="dial-svg" aria-hidden="true">
-                <circle class="dial-track" cx="70" cy="70" r="56" />
-                <circle class="dial-arc" id="skillDialArc" cx="70" cy="70" r="56" />
-              </svg>
-              <div class="dial-center">
-                <span class="dial-pct" id="inspectorPct">DAILY</span>
-                <span class="dial-sub">STAGE</span>
-              </div>
-            </div>
-            <h3 class="inspector-title" id="inspectorTitle">Kotlin &amp; KMP</h3>
-            <p class="inspector-note" id="inspectorNote">
+          <!-- Simple Tool Note Strip (no self-rating dial or progress bars) -->
+          <div class="os-card tool-note-bar spotlight-card" data-reveal aria-live="polite">
+            <span class="kicker"><span class="red-dot"></span><span id="inspectorTitle">Kotlin &amp; KMP</span></span>
+            <p class="tool-note-text" id="inspectorNote">
               Main language I'm learning and using for TAMO — practicing shared Android &amp; iOS code and Compose Multiplatform.
             </p>
-            <div class="inspector-dots" id="inspectorDots" aria-hidden="true"></div>
-          </aside>
+          </div>
         </div>
       </div>
     </section>

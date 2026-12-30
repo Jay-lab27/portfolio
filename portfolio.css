@@ -1351,16 +1351,31 @@ button {
    SKILLS QUICK SETTINGS MATRIX
    ========================================================================== */
 .skills-layout {
-  display: grid;
-  grid-template-columns: 1.5fr 0.72fr;
-  gap: 18px;
-  align-items: start;
-}
-
-.qs-groups {
   display: flex;
   flex-direction: column;
   gap: 18px;
+}
+
+.qs-groups {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.tool-note-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 24px;
+  flex-wrap: wrap;
+  padding: 18px 22px;
+}
+
+.tool-note-text {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-secondary);
+  flex: 1 1 320px;
 }
 
 .qs-group-head {
@@ -2014,12 +2029,8 @@ button {
     grid-column: span 1;
   }
 
-  .skills-layout {
+  .qs-groups {
     grid-template-columns: 1fr;
-  }
-
-  .skill-inspector {
-    position: static;
   }
 
   .about-grid,

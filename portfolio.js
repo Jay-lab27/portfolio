@@ -762,43 +762,19 @@
   });
 
   /* ------------------------------------------------------------------------
-     10. SKILLS QUICK SETTINGS INSPECTOR
+     10. TOOLS QUICK SETTINGS NOTE BAR
      ------------------------------------------------------------------------ */
   const skillTiles = document.querySelectorAll('.qs-tile');
-  const inspectorPct = document.getElementById('inspectorPct');
   const inspectorTitle = document.getElementById('inspectorTitle');
   const inspectorNote = document.getElementById('inspectorNote');
-  const skillDialArc = document.getElementById('skillDialArc');
-  const inspectorDots = document.getElementById('inspectorDots');
 
   function updateInspector(tile) {
     if (!tile) return;
     const name = tile.getAttribute('data-skill') || '';
-    const level = parseInt(tile.getAttribute('data-level') || '65', 10);
-    const stage = tile.getAttribute('data-stage') || 'LEARNING';
     const note = tile.getAttribute('data-note') || '';
 
     if (inspectorTitle) inspectorTitle.textContent = name;
-    if (inspectorPct) inspectorPct.textContent = stage;
     if (inspectorNote) inspectorNote.textContent = note;
-
-    if (skillDialArc) {
-      const circumference = 2 * Math.PI * 56; // ~351.86
-      const offset = circumference * (1 - level / 100);
-      skillDialArc.style.strokeDasharray = `${circumference}`;
-      skillDialArc.style.strokeDashoffset = `${offset}`;
-    }
-
-    if (inspectorDots) {
-      const activeCount = Math.round(level / 10);
-      inspectorDots.innerHTML = '';
-      for (let i = 0; i < 10; i++) {
-        const dot = document.createElement('span');
-        dot.className = 'ins-dot';
-        if (i < activeCount) dot.classList.add(i >= 8 ? 'hot' : 'filled');
-        inspectorDots.appendChild(dot);
-      }
-    }
   }
 
   skillTiles.forEach((tile) => {
