@@ -482,9 +482,9 @@
   const roleCycler = document.getElementById('roleCycler');
   const ROLES = [
     'MOBILE APP DEVELOPER',
+    'UNREAL ENGINE GAME DEV',
     'KOTLIN MULTIPLATFORM',
-    'OFFLINE-FIRST BUILDER',
-    'UI & SYSTEMS DESIGNER'
+    '3D ASSET & UI BUILDER'
   ];
   const SCRAMBLE_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/.';
   let roleIndex = 0;
@@ -557,8 +557,24 @@
         { label: 'FEEDBACK PORTAL ↗', href: 'https://jay-lab27.github.io/hari-feedback/', primary: false }
       ]
     },
+    specimen: {
+      code: 'PRJ_03 // 3D HORROR GAME · UNREAL ENGINE',
+      title: 'The Specimen — 3D Horror Game',
+      summary: 'An atmospheric 3D survival horror game developed in Unreal Engine, featuring original custom 3D environments, props, and creature/scene assets modeled in Blender and Autodesk 3ds Max.',
+      highlights: [
+        'Developed in Unreal Engine with real-time dynamic horror lighting, atmospheric fog, and suspenseful pacing.',
+        'Custom 3D assets, horror environment props, and architectural set pieces built from scratch in Blender and 3ds Max.',
+        'Clean FBX / PBR asset pipeline optimized for real-time performance and immersive visual fidelity.',
+        'Designed for tense exploration, sound-driven scares, and dark environmental storytelling.'
+      ],
+      tags: ['Unreal Engine', 'Blender', 'Autodesk 3ds Max', '3D Modeling', 'Horror Game Dev'],
+      links: [
+        { label: 'INQUIRE / REQUEST BUILD', href: '#contact', primary: true },
+        { label: 'GITHUB PROFILE ↗', href: 'https://github.com/Jay-lab27', primary: false }
+      ]
+    },
     'hari-feedback': {
-      code: 'PRJ_03 // WEB PORTAL',
+      code: 'PRJ_04 // WEB PORTAL',
       title: 'HARI Feedback & Creator Support Portal',
       summary: 'Official web portal enabling HARI users to file structured bug reports, request commuter features, and reach the developer directly.',
       highlights: [
@@ -573,7 +589,7 @@
       ]
     },
     payroll: {
-      code: 'PRJ_04 // DESKTOP APPLICATION',
+      code: 'PRJ_05 // DESKTOP APPLICATION',
       title: 'Payroll Management System',
       summary: 'End-to-end desktop payroll management application designed to organize employee profiles, attendance calculations, deductions, and payslip generation.',
       highlights: [
@@ -587,7 +603,7 @@
       ]
     },
     greencalc: {
-      code: 'PRJ_05 // COMMISSIONED UTILITY',
+      code: 'PRJ_06 // COMMISSIONED UTILITY',
       title: 'GreenCalc',
       summary: 'Commissioned calculator utility engineered for fast formula evaluation and approachable, distraction-free interaction.',
       highlights: [
@@ -600,7 +616,7 @@
       ]
     },
     piecewise: {
-      code: 'PRJ_06 // COMMISSIONED MATH TOOL',
+      code: 'PRJ_07 // COMMISSIONED MATH TOOL',
       title: 'Piecewise Function Grapher',
       summary: 'Commissioned mathematical graphing application for defining domain-constrained piecewise equations and inspecting their visual plots.',
       highlights: [
@@ -613,7 +629,7 @@
       ]
     },
     clothing: {
-      code: 'PRJ_07 // WEB STOREFRONT',
+      code: 'PRJ_08 // WEB STOREFRONT',
       title: 'Legitimized Clothing Web',
       summary: 'Responsive apparel storefront showcasing streetwear collections with clean editorial cards and adaptive mobile layouts.',
       highlights: [
@@ -627,7 +643,7 @@
       ]
     },
     'vbnet-db': {
-      code: 'PRJ_08 // DATABASE SYSTEM',
+      code: 'PRJ_09 // DATABASE SYSTEM',
       title: 'VB.NET & MySQL Database System',
       summary: 'Relational database project connecting a VB.NET desktop client to a normalized MySQL backend for reliable record management.',
       highlights: [
@@ -706,6 +722,8 @@
       if (link.href.startsWith('http')) {
         a.target = '_blank';
         a.rel = 'noopener noreferrer';
+      } else if (link.href.startsWith('#')) {
+        a.addEventListener('click', closeProjectModal);
       }
       a.textContent = link.label;
       modalActions.appendChild(a);
