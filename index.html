@@ -1,0 +1,771 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#000000" />
+  <title>JAYRIEC W. YET — Developer Portfolio · JAY-OS</title>
+  <meta name="description" content="Jayriec W. Yet (Jay-lab27) — Indie mobile, desktop, and web developer from Daet, Camarines Norte building offline-first apps like TAMO and HARI." />
+  <meta property="og:title" content="Jayriec W. Yet — Nothing OS Inspired Developer Portfolio" />
+  <meta property="og:description" content="Offline-first Android &amp; KMP apps, desktop tools, and responsive web interfaces by Jayriec W. Yet (BIT DevWork)." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://jay-lab27.github.io/portfolio/" />
+  <link rel="canonical" href="https://jay-lab27.github.io/portfolio/" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23000000'/%3E%3Ccircle cx='10' cy='10' r='2.2' fill='%23f5f5f7'/%3E%3Ccircle cx='16' cy='10' r='2.2' fill='%23f5f5f7'/%3E%3Ccircle cx='22' cy='10' r='2.2' fill='%23f5f5f7'/%3E%3Ccircle cx='16' cy='16' r='2.2' fill='%23f5f5f7'/%3E%3Ccircle cx='10' cy='22' r='2.2' fill='%23f5f5f7'/%3E%3Ccircle cx='16' cy='22' r='2.2' fill='%23f5f5f7'/%3E%3Ccircle cx='22' cy='22' r='2.4' fill='%23d71921'/%3E%3C/svg%3E" />
+
+  <!-- Fonts: Doto (Nothing Ndot-style dot matrix), Space Grotesk, IBM Plex Mono, Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Doto:wght@500;700;800&family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="portfolio.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Scroll Progress Hairline -->
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress-fill" id="scrollProgressFill"></div>
+  </div>
+
+  <!-- Nothing OS Boot Preloader -->
+  <div class="boot-overlay" id="bootOverlay" role="status" aria-live="polite" aria-label="Loading JAY-OS Portfolio">
+    <div class="boot-shell">
+      <svg class="boot-glyph" viewBox="0 0 120 120" width="96" height="96" aria-hidden="true">
+        <path class="boot-arc boot-arc-1" d="M 38 22 A 38 38 0 0 1 82 22" />
+        <circle class="boot-arc boot-arc-2" cx="60" cy="60" r="24" />
+        <line class="boot-arc boot-arc-3" x1="60" y1="92" x2="60" y2="108" />
+        <circle class="boot-red-dot" cx="89" cy="34" r="4" />
+      </svg>
+      <div class="boot-wordmark">JAY-OS <span class="red-dot">●</span> 3.0</div>
+      <div class="boot-bar" aria-hidden="true">
+        <span class="boot-bar-fill"></span>
+      </div>
+      <div class="boot-caption">INITIALIZING INTERFACE · DAET, PH</div>
+      <button type="button" class="boot-skip" id="bootSkip">SKIP [ESC]</button>
+    </div>
+  </div>
+
+  <!-- Persistent OS Top Status Bar & Floating Capsule Navigation -->
+  <header class="os-header" id="top">
+    <div class="container header-bar">
+      <a class="brand-pill" href="#top" aria-label="Jayriec W. Yet Home">
+        <span class="brand-led" aria-hidden="true"></span>
+        <span class="brand-ndot">JAYRIEC</span>
+        <span class="brand-sep">/</span>
+        <span class="brand-ver">OS.26</span>
+      </a>
+
+      <nav class="nav-capsule" aria-label="Primary Navigation">
+        <a href="#overview" class="nav-link active" data-section="overview">HOME</a>
+        <a href="#projects" class="nav-link" data-section="projects">PROJECTS</a>
+        <a href="#skills" class="nav-link" data-section="skills">SKILLS</a>
+        <a href="#about" class="nav-link" data-section="about">ABOUT</a>
+        <a href="#contact" class="nav-link" data-section="contact">CONTACT</a>
+      </nav>
+
+      <div class="os-controls">
+        <div class="status-chip" title="Philippine Standard Time">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span id="statusClock">--:--</span>
+          <span class="chip-tz">PHT</span>
+        </div>
+
+        <button type="button" class="icon-pill" id="glyphHeaderBtn" aria-label="Trigger Nothing Glyph Pulse" title="Trigger Glyph Pulse">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+            <circle cx="12" cy="12" r="5" />
+            <path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1" />
+          </svg>
+          <span class="pill-label">GLYPH</span>
+        </button>
+
+        <button type="button" class="icon-pill" id="sfxToggle" aria-pressed="false" aria-label="Toggle UI Sound Effects" title="Toggle tactile clicks">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+            <path d="M11 5L6 9H2v6h4l5 4V5z" />
+            <path class="sfx-wave" d="M15.5 8.5a5 5 0 0 1 0 7M19 5a9 9 0 0 1 0 14" />
+          </svg>
+          <span class="pill-label" id="sfxLabel">SFX</span>
+        </button>
+
+        <button type="button" class="icon-pill theme-toggle" id="themeToggle" aria-label="Switch color theme" title="Toggle Dark / Light OS Theme">
+          <span class="theme-indicator" aria-hidden="true"></span>
+          <span class="pill-label" id="themeLabel">DARK</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- SECTION 01: HERO BENTO OS HOME SCREEN -->
+    <section id="overview" class="section hero-section">
+      <div class="container">
+        <div class="bento-hero">
+          <!-- Main Identity Card -->
+          <article class="os-card hero-identity spotlight-card" data-reveal>
+            <div class="card-meta-row">
+              <span class="kicker"><span class="red-dot"></span>SYS_00 // INDIE SOFTWARE DEVELOPER</span>
+              <span class="status-badge"><span class="green-dot"></span>AVAILABLE FOR COLLAB</span>
+            </div>
+
+            <div class="hero-title-block">
+              <p class="ndot-eyebrow">HELLO, WORLD — I AM</p>
+              <h1 class="hero-name">
+                JAYRIEC W. YET<span class="accent-period">.</span>
+              </h1>
+              <div class="role-ticker" aria-live="polite">
+                <span class="ticker-prefix">&gt;_</span>
+                <span id="roleCycler" class="ticker-text">MOBILE APP DEVELOPER</span>
+                <span class="ticker-cursor" aria-hidden="true"></span>
+              </div>
+            </div>
+
+            <p class="hero-lead">
+              BSIT developer based in <strong>Daet, Camarines Norte, Philippines</strong>, building
+              offline-first mobile apps, crisp desktop tools, and expressive web experiences under
+              <strong>BIT DevWork</strong>. Creator of <strong>TAMO</strong> and <strong>HARI</strong>.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#projects" class="btn btn-primary">
+                <span>EXPLORE PROJECTS</span>
+                <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+              </a>
+              <a href="#contact" class="btn btn-secondary">
+                <span>TRANSMIT MESSAGE</span>
+              </a>
+              <a href="https://github.com/Jay-lab27" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+                <span>GITHUB // JAY-LAB27</span>
+                <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" /></svg>
+              </a>
+            </div>
+
+            <div class="telemetry-strip">
+              <div class="tele-cell">
+                <span class="tele-label">PUBLIC REPOS</span>
+                <span class="tele-val ndot-num" id="ghRepoCount">23</span>
+              </div>
+              <div class="tele-cell">
+                <span class="tele-label">FLAGSHIP APPS</span>
+                <span class="tele-val ndot-num">02</span>
+              </div>
+              <div class="tele-cell">
+                <span class="tele-label">CORE STACK</span>
+                <span class="tele-val">KMP · WEB · SQL</span>
+              </div>
+              <div class="tele-cell">
+                <span class="tele-label">LOCATION</span>
+                <span class="tele-val">DAET, PH</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Right Column: Interactive Hardware & Widget Stack -->
+          <div class="hero-widgets">
+            <!-- Interactive Dot-Matrix LED Canvas Widget -->
+            <article class="os-card matrix-widget spotlight-card" data-reveal data-delay="100">
+              <div class="widget-head">
+                <span class="kicker"><span class="red-dot"></span>DOT_MATRIX // INTERACTIVE LED</span>
+                <span class="widget-hint">MOVE OR TAP</span>
+              </div>
+              <div class="matrix-stage">
+                <canvas id="dotMatrixCanvas" width="380" height="170" aria-label="Interactive Nothing OS dot-matrix LED display"></canvas>
+              </div>
+              <div class="matrix-modes" role="group" aria-label="Dot matrix display mode">
+                <button type="button" class="mode-chip active" data-mode="JAY">JAY</button>
+                <button type="button" class="mode-chip" data-mode="DEV">DEV</button>
+                <button type="button" class="mode-chip" data-mode="WAVE">WAVE</button>
+                <button type="button" class="mode-chip" data-mode="PULSE">PULSE</button>
+                <button type="button" class="mode-chip" data-mode="TIME">TIME</button>
+              </div>
+            </article>
+
+            <!-- Lower Mini-Widget Pair: Clock + Glyph Interface -->
+            <div class="mini-widget-row">
+              <!-- Live Circular Dot-Ring Clock Widget -->
+              <article class="os-card clock-widget spotlight-card" data-reveal data-delay="180">
+                <div class="widget-head">
+                  <span class="kicker"><span class="red-dot"></span>CLOCK_PH</span>
+                  <span class="mono-dim" id="clockDate">---</span>
+                </div>
+                <div class="clock-dial-wrap">
+                  <canvas id="clockRingCanvas" width="144" height="144" aria-hidden="true"></canvas>
+                  <div class="clock-readout">
+                    <div class="clock-hm" id="widgetTimeHM">00:00</div>
+                    <div class="clock-sec" id="widgetTimeSec">:00</div>
+                  </div>
+                </div>
+                <div class="clock-foot">UTC+08 · MANILA</div>
+              </article>
+
+              <!-- Interactive Nothing Phone Glyph Interface Widget -->
+              <article class="os-card glyph-widget spotlight-card" id="glyphWidget" data-reveal data-delay="240">
+                <div class="widget-head">
+                  <span class="kicker"><span class="red-dot"></span>GLYPH_IF</span>
+                  <span class="mono-dim" id="glyphStateText">IDLE</span>
+                </div>
+
+                <button type="button" class="glyph-chassis" id="glyphTriggerBtn" aria-label="Activate Nothing Glyph light pattern">
+                  <svg class="glyph-svg" viewBox="0 0 160 220" aria-hidden="true">
+                    <!-- Camera Island Outline -->
+                    <rect class="glyph-frame" x="18" y="14" width="44" height="62" rx="22" />
+                    <circle class="glyph-lens" cx="40" cy="34" r="9" />
+                    <circle class="glyph-lens" cx="40" cy="56" r="9" />
+                    <!-- Red Recording Dot -->
+                    <circle class="glyph-rec-dot" cx="122" cy="32" r="5" />
+                    <!-- Top-Right Diagonal LED Bar -->
+                    <path class="glyph-led" data-seg="1" d="M 96 22 L 132 58" />
+                    <!-- Upper C-Arc around camera -->
+                    <path class="glyph-led" data-seg="2" d="M 70 24 A 36 36 0 0 1 70 68" />
+                    <!-- Central Wireless Charging Ring (2 segments) -->
+                    <path class="glyph-led" data-seg="3" d="M 52 96 A 36 36 0 0 1 112 96" />
+                    <path class="glyph-led" data-seg="4" d="M 116 112 A 36 36 0 1 1 46 112" />
+                    <!-- Bottom Exclamation Charge Strip -->
+                    <line class="glyph-led" data-seg="5" x1="80" y1="166" x2="80" y2="192" />
+                    <circle class="glyph-led-dot" data-seg="6" cx="80" cy="204" r="3.5" />
+                  </svg>
+                </button>
+
+                <div class="glyph-foot">TAP CHASSIS TO PULSE</div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: PROJECTS APP DRAWER -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <div>
+            <div class="kicker"><span class="red-dot"></span>01 // SELECTED BUILDS &amp; SYSTEMS</div>
+            <h2 class="section-title">ENGINEERED PRODUCTS<span class="accent-period">.</span></h2>
+          </div>
+
+          <div class="filter-bar" role="tablist" aria-label="Filter projects by platform">
+            <button type="button" class="filter-pill active" role="tab" aria-selected="true" data-filter="all">ALL <span class="pill-count">08</span></button>
+            <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="mobile">MOBILE <span class="pill-count">02</span></button>
+            <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="web">WEB <span class="pill-count">03</span></button>
+            <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="desktop">DESKTOP <span class="pill-count">03</span></button>
+          </div>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid">
+          <!-- Featured 01: TAMO -->
+          <article class="os-card project-card featured-card spotlight-card" data-category="mobile" data-project-id="tamo" data-reveal>
+            <div class="project-top">
+              <span class="proj-code">PRJ_01 // FLAGSHIP MOBILE</span>
+              <span class="proj-badge badge-red">OFFLINE-FIRST</span>
+            </div>
+            <div class="project-visual visual-tamo" aria-hidden="true">
+              <div class="visual-grid-dots"></div>
+              <div class="visual-badge-ndot">TAMO<span class="accent-period">.</span></div>
+              <div class="visual-sub">KOTLIN MULTIPLATFORM · 156 EXERCISES · BUKANG-LIWAYWAY</div>
+            </div>
+            <h3 class="project-title">TAMO — Fitness &amp; Survival Companion</h3>
+            <p class="project-desc">
+              Offline-first Android &amp; iOS companion built with Kotlin Multiplatform and Compose. Combines 3D exercise form guides, FLEX GPS route tracking, and <em>Bukang-Liwayway</em> — an endless Philippine folklore survival mode.
+            </p>
+            <div class="tag-row">
+              <span class="tech-tag">Kotlin Multiplatform</span>
+              <span class="tech-tag">Compose UI</span>
+              <span class="tech-tag">GPS / Maps</span>
+              <span class="tech-tag">3D Form Guides</span>
+            </div>
+            <div class="project-actions">
+              <button type="button" class="btn-card btn-inspect" data-inspect="tamo">INSPECT SPECS</button>
+              <a href="https://jay-lab27.github.io/tamo/" target="_blank" rel="noopener noreferrer" class="btn-card">LIVE SITE ↗</a>
+              <a href="https://github.com/Jay-lab27/tamo" target="_blank" rel="noopener noreferrer" class="btn-card">REPO ↗</a>
+            </div>
+          </article>
+
+          <!-- Featured 02: HARI -->
+          <article class="os-card project-card featured-card spotlight-card" data-category="mobile" data-project-id="hari" data-reveal data-delay="80">
+            <div class="project-top">
+              <span class="proj-code">PRJ_02 // FLAGSHIP MOBILE</span>
+              <span class="proj-badge badge-live">PH COMMUTE</span>
+            </div>
+            <div class="project-visual visual-hari" aria-hidden="true">
+              <div class="visual-grid-dots"></div>
+              <div class="visual-badge-ndot">HARI<span class="accent-period">.</span></div>
+              <div class="visual-sub">MAPLIBRE · GRAPHHOPPER · GPS METER · EN/FIL</div>
+            </div>
+            <h3 class="project-title">HARI — Philippine Commute Companion</h3>
+            <p class="project-desc">
+              Offline-ready Philippine commute app featuring OpenStreetMap + GraphHopper road routing, customizable local fare presets, real-time GPS fare metering, and bilingual English &amp; Filipino commuter assistance.
+            </p>
+            <div class="tag-row">
+              <span class="tech-tag">Android</span>
+              <span class="tech-tag">MapLibre</span>
+              <span class="tech-tag">GraphHopper</span>
+              <span class="tech-tag">Offline Routing</span>
+            </div>
+            <div class="project-actions">
+              <button type="button" class="btn-card btn-inspect" data-inspect="hari">INSPECT SPECS</button>
+              <a href="https://jay-lab27.github.io/" target="_blank" rel="noopener noreferrer" class="btn-card">HARI SITE ↗</a>
+              <a href="https://jay-lab27.github.io/hari-feedback/" target="_blank" rel="noopener noreferrer" class="btn-card">PORTAL ↗</a>
+            </div>
+          </article>
+
+          <!-- 03: HARI Feedback Portal -->
+          <article class="os-card project-card spotlight-card" data-category="web" data-project-id="hari-feedback" data-reveal>
+            <div class="project-top">
+              <span class="proj-code">PRJ_03 // WEB PORTAL</span>
+              <span class="proj-badge">LIVE</span>
+            </div>
+            <h3 class="project-title">HARI Feedback &amp; Support Portal</h3>
+            <p class="project-desc">
+              Dedicated bug report, commuter feature request, and creator support portal engineered for HARI users with clean structured submission workflows.
+            </p>
+            <div class="tag-row">
+              <span class="tech-tag">JavaScript</span>
+              <span class="tech-tag">HTML5</span>
+              <span class="tech-tag">CSS3</span>
+            </div>
+            <div class="project-actions">
+              <button type="button" class="btn-card btn-inspect" data-inspect="hari-feedback">INSPECT</button>
+              <a href="https://jay-lab27.github.io/hari-feedback/" target="_blank" rel="noopener noreferrer" class="btn-card">LIVE ↗</a>
+              <a href="https://github.com/Jay-lab27/hari-feedback" target="_blank" rel="noopener noreferrer" class="btn-card">REPO ↗</a>
+            </div>
+          </article>
+
+          <!-- 04: Payroll Management System -->
+          <article class="os-card project-card spotlight-card" data-category="desktop" data-project-id="payroll" data-reveal data-delay="60">
+            <div class="project-top">
+              <span class="proj-code">PRJ_04 // DESKTOP APP</span>
+              <span class="proj-badge">SYSTEM</span>
+            </div>
+            <h3 class="project-title">Payroll Management System</h3>
+            <p class="project-desc">
+              Desktop payroll administration software for managing employee rosters, attendance records, deductions, and automated salary computation.
+            </p>
+            <div class="tag-row">
+              <span class="tech-tag">Desktop App</span>
+              <span class="tech-tag">Payroll Logic</span>
+              <span class="tech-tag">Database</span>
+            </div>
+            <div class="project-actions">
+              <button type="button" class="btn-card btn-inspect" data-inspect="payroll">INSPECT</button>
+              <a href="https://github.com/Jay-lab27/Payroll-Management-System-Done-Desktop-APP" target="_blank" rel="noopener noreferrer" class="btn-card">REPO ↗</a>
+            </div>
+          </article>
+
+          <!-- 05: GreenCalc -->
+          <article class="os-card project-card spotlight-card" data-category="desktop" data-project-id="greencalc" data-reveal data-delay="120">
+            <div class="project-top">
+              <span class="proj-code">PRJ_05 // COMMISSION</span>
+              <span class="proj-badge">UTILITY</span>
+            </div>
+            <h3 class="project-title">GreenCalc</h3>
+            <p class="project-desc">
+              Commissioned calculation utility built for fast, reliable numerical evaluation with an intuitive, clutter-free interface.
+            </p>
+            <div class="tag-row">
+              <span class="tech-tag">Commission</span>
+              <span class="tech-tag">Calculator UI</span>
+              <span class="tech-tag">Utility</span>
+            </div>
+            <div class="project-actions">
+              <button type="button" class="btn-card btn-inspect" data-inspect="greencalc">INSPECT</button>
+              <a href="https://github.com/Jay-lab27/GreenCalc-Commision-Done" target="_blank" rel="noopener noreferrer" class="btn-card">REPO ↗</a>
+            </div>
+          </article>
+
+          <!-- 06: Piecewise Grapher -->
+          <article class="os-card project-card spotlight-card" data-category="desktop" data-project-id="piecewise" data-reveal>
+            <div class="project-top">
+              <span class="proj-code">PRJ_06 // COMMISSION</span>
+              <span class="proj-badge">MATH TOOL</span>
+            </div>
+            <h3 class="project-title">Piecewise Function Grapher</h3>
+            <p class="project-desc">
+              Commissioned math visualization tool designed to parse, plot, and inspect multi-domain piecewise mathematical functions cleanly.
+            </p>
+            <div class="tag-row">
+              <span class="tech-tag">Math Plotting</span>
+              <span class="tech-tag">Expression Parser</span>
+              <span class="tech-tag">Commission</span>
+            </div>
+            <div class="project-actions">
+              <button type="button" class="btn-card btn-inspect" data-inspect="piecewise">INSPECT</button>
+              <a href="https://github.com/Jay-lab27/Piecewise-Grapher" target="_blank" rel="noopener noreferrer" class="btn-card">REPO ↗</a>
+            </div>
+          </article>
+
+          <!-- 07: Legitimized Clothing Web -->
+          <article class="os-card project-card spotlight-card" data-category="web" data-project-id="clothing" data-reveal data-delay="60">
+            <div class="project-top">
+              <span class="proj-code">PRJ_07 // WEB FRONTEND</span>
+              <span class="proj-badge">LIVE</span>
+            </div>
+            <h3 class="project-title">Legitimized Clothing Web</h3>
+            <p class="project-desc">
+              Streetwear storefront web design featuring responsive product grids, visual merchandising layout, and smooth interactive navigation.
+            </p>
+            <div class="tag-row">
+              <span class="tech-tag">HTML5</span>
+              <span class="tech-tag">CSS3</span>
+              <span class="tech-tag">JavaScript</span>
+            </div>
+            <div class="project-actions">
+              <button type="button" class="btn-card btn-inspect" data-inspect="clothing">INSPECT</button>
+              <a href="https://jay-lab27.github.io/Legitimized-Clothing-Web/" target="_blank" rel="noopener noreferrer" class="btn-card">LIVE ↗</a>
+              <a href="https://github.com/Jay-lab27/Legitimized-Clothing-Web" target="_blank" rel="noopener noreferrer" class="btn-card">REPO ↗</a>
+            </div>
+          </article>
+
+          <!-- 08: VB.NET & MySQL Database Project -->
+          <article class="os-card project-card spotlight-card" data-category="web" data-project-id="vbnet-db" data-reveal data-delay="120">
+            <div class="project-top">
+              <span class="proj-code">PRJ_08 // DATABASE</span>
+              <span class="proj-badge">SQL / CRUD</span>
+            </div>
+            <h3 class="project-title">VB.NET &amp; MySQL Database System</h3>
+            <p class="project-desc">
+              Relational database management project pairing VB.NET forms with structured MySQL schemas, query validation, and full CRUD workflows.
+            </p>
+            <div class="tag-row">
+              <span class="tech-tag">VB.NET</span>
+              <span class="tech-tag">MySQL</span>
+              <span class="tech-tag">Relational DB</span>
+            </div>
+            <div class="project-actions">
+              <button type="button" class="btn-card btn-inspect" data-inspect="vbnet-db">INSPECT</button>
+              <a href="https://github.com/Jay-lab27/DATABASE-project-VB.net-And-MySQL" target="_blank" rel="noopener noreferrer" class="btn-card">REPO ↗</a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Live GitHub Telemetry Banner -->
+        <article class="os-card github-telemetry spotlight-card" data-reveal>
+          <div class="gh-tele-left">
+            <div class="kicker"><span class="red-dot"></span>GITHUB_TELEMETRY // LIVE API SYNC</div>
+            <h3 class="gh-tele-title">Open Source &amp; Build Activity</h3>
+            <p class="gh-tele-sub" id="ghStatusText">Synced with github.com/Jay-lab27 · Showing active engineering footprint.</p>
+          </div>
+          <div class="gh-bars" id="ghActivityBars" aria-hidden="true">
+            <!-- Populated dynamically with Nothing dot-matrix equalizer bars -->
+          </div>
+          <a href="https://github.com/Jay-lab27?tab=repositories" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+            ALL REPOSITORIES ↗
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 03: SKILLS QUICK SETTINGS MATRIX -->
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <div>
+            <div class="kicker"><span class="red-dot"></span>02 // SYSTEM CAPABILITIES</div>
+            <h2 class="section-title">QUICK SETTINGS STACK<span class="accent-period">.</span></h2>
+          </div>
+          <p class="section-sub-note">Tap any tile to inspect proficiency &amp; usage telemetry.</p>
+        </div>
+
+        <div class="skills-layout">
+          <div class="qs-groups">
+            <!-- Group 1 -->
+            <div class="os-card qs-group spotlight-card" data-reveal>
+              <div class="qs-group-head">
+                <span class="kicker"><span class="red-dot"></span>MOBILE &amp; CROSS-PLATFORM</span>
+                <span class="mono-dim">04 MODULES</span>
+              </div>
+              <div class="qs-tiles">
+                <button type="button" class="qs-tile active" data-skill="Kotlin &amp; KMP" data-level="92" data-note="Primary language for TAMO — shared Android &amp; iOS architecture, Compose Multiplatform, coroutines.">
+                  <span class="qs-dot"></span>
+                  <span class="qs-name">Kotlin / KMP</span>
+                  <span class="qs-meta">92%</span>
+                </button>
+                <button type="button" class="qs-tile" data-skill="Jetpack Compose" data-level="90" data-note="Declarative UI, custom Canvas animations, Material &amp; Nothing-inspired design systems.">
+                  <span class="qs-dot"></span>
+                  <span class="qs-name">Compose UI</span>
+                  <span class="qs-meta">90%</span>
+                </button>
+                <button type="button" class="qs-tile" data-skill="Android SDK" data-level="88" data-note="GPS tracking, offline maps (MapLibre / GraphHopper), local persistence, Play Store readiness.">
+                  <span class="qs-dot"></span>
+                  <span class="qs-name">Android SDK</span>
+                  <span class="qs-meta">88%</span>
+                </button>
+                <button type="button" class="qs-tile" data-skill="Offline-First Systems" data-level="91" data-note="Zero-account local storage, cached map tiles, deterministic local state without server lock-in.">
+                  <span class="qs-dot"></span>
+                  <span class="qs-name">Offline-First</span>
+                  <span class="qs-meta">91%</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Group 2 -->
+            <div class="os-card qs-group spotlight-card" data-reveal data-delay="80">
+              <div class="qs-group-head">
+                <span class="kicker"><span class="red-dot"></span>WEB &amp; PROGRAMMING</span>
+                <span class="mono-dim">06 MODULES</span>
+              </div>
+              <div class="qs-tiles">
+                <button type="button" class="qs-tile" data-skill="HTML5 &amp; Semantic UI" data-level="94" data-note="Accessible, fast static sites, GitHub Pages deployments, SEO &amp; legal documentation portals.">
+                  <span class="qs-dot"></span>
+                  <span class="qs-name">HTML5</span>
+                  <span class="qs-meta">94%</span>
+                </button>
+                <button type="button" class="qs-tile" data-skill="CSS3 &amp; Responsive Design" data-level="92" data-note="Modern Grid/Flexbox layouts, custom theme tokens, fluid typography, keyframe micro-animations.">
+                  <span class="qs-dot"></span>
+                  <span class="qs-name">CSS3</span>
+                  <span class="qs-meta">92%</span>
+                </button>
+                <button type="button" class="qs-tile" data-skill="JavaScript (ES6+)" data-level="86" data-note="Interactive web portals, HTML5 Canvas animations, REST API integration, state-driven UI.">
+                  <span class="qs-dot"></span>
+                  <span class="qs-name">JavaScript</span>
+                  <span class="qs-meta">86%</span>
+                </button>
+                <button type="button" class="qs-tile" data-skill="Java" data-level="84" data-note="Object-oriented desktop utilities, algorithms, and Android JVM interoperability.">
+                  <span class="qs-dot"></span>
+                  <span class="qs-name">Java</span>
+                  <span class="qs-meta">84%</span>
+                </button>
+                <button type="button" class="qs-tile" data-skill="Python" data-level="80" data-note="Scripting, asset tooling, data processing, and automation helpers.">
+                  <span class="qs-dot"></span>
+                  <span class="qs-name">Python</span>
+                  <span class="qs-meta">80%</span>
+                </button>
+                <button type="button" class="qs-tile" data-skill="VB.NET" data-level="82" data-note="Windows desktop CRUD systems, payroll tools, and POS/database interfaces.">
+                  <span class="qs-dot"></span>
+                  <span class="qs-name">VB.NET</span>
+                  <span class="qs-meta">82%</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Group 3 -->
+            <div class="os-card qs-group spotlight-card" data-reveal data-delay="140">
+              <div class="qs-group-head">
+                <span class="kicker"><span class="red-dot"></span>DATA &amp; VISUAL DESIGN</span>
+                <span class="mono-dim">05 MODULES</span>
+              </div>
+              <div class="qs-tiles">
+                <button type="button" class="qs-tile" data-skill="MySQL &amp; SQLite" data-level="85" data-note="Relational schema modeling, structured queries, and embedded mobile/desktop databases.">
+                  <span class="qs-dot"></span>
+                  <span class="qs-name">MySQL / SQL</span>
+                  <span class="qs-meta">85%</span>
+                </button>
+                <button type="button" class="qs-tile" data-skill="Firebase" data-level="78" data-note="Realtime databases, authentication flows, and cloud-backed web/mobile tooling.">
+                  <span class="qs-dot"></span>
+                  <span class="qs-name">Firebase</span>
+                  <span class="qs-meta">78%</span>
+                </button>
+                <button type="button" class="qs-tile" data-skill="Adobe Photoshop" data-level="84" data-note="UI visual assets, marketing graphics, promotional cards, and photo manipulation.">
+                  <span class="qs-dot"></span>
+                  <span class="qs-name">Photoshop</span>
+                  <span class="qs-meta">84%</span>
+                </button>
+                <button type="button" class="qs-tile" data-skill="Adobe Illustrator" data-level="82" data-note="Vector icons, character drawables, custom branding marks, and crisp SVG systems.">
+                  <span class="qs-dot"></span>
+                  <span class="qs-name">Illustrator</span>
+                  <span class="qs-meta">82%</span>
+                </button>
+                <button type="button" class="qs-tile" data-skill="Canva &amp; UI Systems" data-level="88" data-note="Rapid prototyping, presentation decks, social visuals, and design cohesion.">
+                  <span class="qs-dot"></span>
+                  <span class="qs-name">Canva / UI</span>
+                  <span class="qs-meta">88%</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Skill Inspector Readout Panel -->
+          <aside class="os-card skill-inspector spotlight-card" data-reveal data-delay="100" aria-live="polite">
+            <div class="widget-head">
+              <span class="kicker"><span class="red-dot"></span>MODULE_INSPECTOR</span>
+              <span class="mono-dim">ACTIVE</span>
+            </div>
+            <div class="inspector-dial">
+              <svg viewBox="0 0 140 140" class="dial-svg" aria-hidden="true">
+                <circle class="dial-track" cx="70" cy="70" r="56" />
+                <circle class="dial-arc" id="skillDialArc" cx="70" cy="70" r="56" />
+              </svg>
+              <div class="dial-center">
+                <span class="dial-pct" id="inspectorPct">92%</span>
+                <span class="dial-sub">READINESS</span>
+              </div>
+            </div>
+            <h3 class="inspector-title" id="inspectorTitle">Kotlin &amp; KMP</h3>
+            <p class="inspector-note" id="inspectorNote">
+              Primary language for TAMO — shared Android &amp; iOS architecture, Compose Multiplatform, coroutines.
+            </p>
+            <div class="inspector-dots" id="inspectorDots" aria-hidden="true"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04: ABOUT & HARDWARE TIMELINE -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <div>
+            <div class="kicker"><span class="red-dot"></span>03 // OPERATOR PROFILE</div>
+            <h2 class="section-title">THE BUILDER BEHIND THE OS<span class="accent-period">.</span></h2>
+          </div>
+        </div>
+
+        <div class="about-grid">
+          <article class="os-card about-card spotlight-card" data-reveal>
+            <div class="kicker"><span class="red-dot"></span>BIO_LOG // CNSC BSIT</div>
+            <h3 class="about-headline">Turning everyday Philippine problems &amp; bold ideas into offline-first software.</h3>
+            <p>
+              I'm <strong>Jayriec W. Yet</strong>, a Bachelor of Science in Information Technology student at
+              <strong>Camarines Norte State College</strong> and the independent developer behind
+              <strong>BIT DevWork</strong>. I love crafting interfaces that feel intentional, responsive, and human —
+              whether that's helping commuters navigate local fares in <strong>HARI</strong> or blending fitness
+              tracking with Philippine folklore in <strong>TAMO</strong>.
+            </p>
+            <p>
+              My engineering philosophy leans into <strong>privacy-first, offline-capable software</strong> with zero
+              unnecessary bloat and tactile visual polish.
+            </p>
+
+            <div class="interest-block">
+              <span class="kicker"><span class="red-dot"></span>OFF_DUTY // INTERESTS</span>
+              <div class="tag-row">
+                <span class="interest-pill">Cycling</span>
+                <span class="interest-pill">Valorant</span>
+                <span class="interest-pill">Genshin Impact</span>
+                <span class="interest-pill">Mobile Legends</span>
+                <span class="interest-pill">Marvel &amp; DC Cinema</span>
+                <span class="interest-pill">UI &amp; Hardware Design</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="os-card timeline-card spotlight-card" data-reveal data-delay="100">
+            <div class="kicker"><span class="red-dot"></span>CHANGELOG // JOURNEY</div>
+            <ol class="os-timeline">
+              <li>
+                <span class="tl-year">2026</span>
+                <div class="tl-body">
+                  <h4>Flagship Mobile Engineering — TAMO &amp; HARI</h4>
+                  <p>Building cross-platform Kotlin Multiplatform apps with 3D form guides, offline OpenStreetMap routing, GPS tracking, and custom Nothing-inspired interfaces.</p>
+                </div>
+              </li>
+              <li>
+                <span class="tl-year">2025</span>
+                <div class="tl-body">
+                  <h4>Desktop &amp; Commissioned Software</h4>
+                  <p>Delivered Payroll Management System, GreenCalc, Piecewise Grapher, and responsive web builds like Legitimized Clothing Web.</p>
+                </div>
+              </li>
+              <li>
+                <span class="tl-year">2024</span>
+                <div class="tl-body">
+                  <h4>BSIT Foundations &amp; Database Systems</h4>
+                  <p>Built relational VB.NET + MySQL systems, early responsive web portfolios, and graphic design workflows at Camarines Norte State College.</p>
+                </div>
+              </li>
+            </ol>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 05: CONTACT & SIGNAL CONSOLE -->
+    <section id="contact" class="section contact-section">
+      <div class="container">
+        <article class="os-card contact-console spotlight-card" data-reveal>
+          <div class="contact-left">
+            <div class="kicker"><span class="red-dot"></span>04 // SIGNAL TRANSMISSION</div>
+            <h2 class="contact-title">LET'S BUILD SOMETHING REMARKABLE<span class="accent-period">.</span></h2>
+            <p class="contact-desc">
+              Have a mobile app idea, web project, collaboration, or feedback on TAMO or HARI?
+              Drop a message directly via email or connect on GitHub and socials.
+            </p>
+
+            <div class="email-module">
+              <div class="email-label">DIRECT DEVELOPER CHANNEL</div>
+              <div class="email-row">
+                <a href="mailto:bitdevwork@gmail.com" class="email-address">bitdevwork@gmail.com</a>
+                <button type="button" class="btn btn-primary btn-sm" id="copyEmailBtn">
+                  <span id="copyEmailLabel">COPY EMAIL</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-right">
+            <div class="kicker"><span class="red-dot"></span>NETWORK_NODES</div>
+            <div class="social-grid">
+              <a href="https://github.com/Jay-lab27" target="_blank" rel="noopener noreferrer" class="social-tile">
+                <span class="social-code">01</span>
+                <span class="social-name">GitHub</span>
+                <span class="social-handle">@Jay-lab27 ↗</span>
+              </a>
+              <a href="https://www.facebook.com/jayriec.yet" target="_blank" rel="noopener noreferrer" class="social-tile">
+                <span class="social-code">02</span>
+                <span class="social-name">Facebook</span>
+                <span class="social-handle">jayriec.yet ↗</span>
+              </a>
+              <a href="https://www.instagram.com/jay_y4704/" target="_blank" rel="noopener noreferrer" class="social-tile">
+                <span class="social-code">03</span>
+                <span class="social-name">Instagram</span>
+                <span class="social-handle">@jay_y4704 ↗</span>
+              </a>
+              <a href="https://x.com/JayriecY" target="_blank" rel="noopener noreferrer" class="social-tile">
+                <span class="social-code">04</span>
+                <span class="social-name">X / Twitter</span>
+                <span class="social-handle">@JayriecY ↗</span>
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="os-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-ndot">JAYRIEC W. YET<span class="accent-period">.</span></span>
+        <span class="footer-meta">© 2026 BIT DevWork · Daet, Camarines Norte, PH</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://jay-lab27.github.io/" target="_blank" rel="noopener noreferrer">HARI App</a>
+        <a href="https://jay-lab27.github.io/tamo/" target="_blank" rel="noopener noreferrer">TAMO App</a>
+        <a href="https://jay-lab27.github.io/privacy-policy.html" target="_blank" rel="noopener noreferrer">HARI Privacy</a>
+        <a href="https://jay-lab27.github.io/terms.html" target="_blank" rel="noopener noreferrer">HARI Terms</a>
+        <a href="#top">TOP ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Bottom Floating Nothing OS Pill Dock -->
+  <nav class="mobile-dock" aria-label="Mobile Navigation">
+    <a href="#overview" class="dock-item active" data-section="overview">HOME</a>
+    <a href="#projects" class="dock-item" data-section="projects">WORK</a>
+    <a href="#skills" class="dock-item" data-section="skills">STACK</a>
+    <a href="#about" class="dock-item" data-section="about">BIO</a>
+    <a href="#contact" class="dock-item" data-section="contact">PING</a>
+  </nav>
+
+  <!-- Project Quick-View Modal Sheet -->
+  <div class="modal-backdrop" id="projectModal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <span class="kicker" id="modalCode"><span class="red-dot"></span>PRJ_00</span>
+        <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close modal">ESC ✕</button>
+      </div>
+      <h3 class="modal-title" id="modalTitle">Project Title</h3>
+      <p class="modal-summary" id="modalSummary"></p>
+      <div class="modal-section-label">KEY HIGHLIGHTS</div>
+      <ul class="modal-highlights" id="modalHighlights"></ul>
+      <div class="modal-section-label">TECH STACK</div>
+      <div class="tag-row" id="modalTags"></div>
+      <div class="modal-actions" id="modalActions"></div>
+    </div>
+  </div>
+
+  <!-- Toast Feedback Pill -->
+  <div class="os-toast" id="osToast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="portfolio.js"></script>
+</body>
+</html>
