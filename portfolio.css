@@ -1482,9 +1482,10 @@ button {
 
 .dial-pct {
   font-family: var(--font-ndot);
-  font-size: 30px;
+  font-size: 16px;
   font-weight: 800;
-  line-height: 1;
+  line-height: 1.1;
+  letter-spacing: 0.06em;
 }
 
 .dial-sub {

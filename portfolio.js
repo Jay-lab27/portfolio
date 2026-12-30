@@ -66,14 +66,14 @@
     bootOverlay.classList.add('is-hidden');
     try {
       sessionStorage.setItem('jayos_booted', '1');
-    } catch (_) {}
+    } catch (_) { }
   }
 
   if (bootOverlay) {
     let alreadyBooted = false;
     try {
       alreadyBooted = sessionStorage.getItem('jayos_booted') === '1';
-    } catch (_) {}
+    } catch (_) { }
 
     if (prefersReducedMotion || alreadyBooted) {
       bootOverlay.classList.add('is-hidden');
@@ -103,13 +103,13 @@
     if (themeColorMeta) themeColorMeta.setAttribute('content', theme === 'dark' ? '#000000' : '#f2f2ee');
     try {
       localStorage.setItem('jayos_theme', theme);
-    } catch (_) {}
+    } catch (_) { }
   }
 
   try {
     const saved = localStorage.getItem('jayos_theme');
     if (saved === 'light' || saved === 'dark') applyTheme(saved);
-  } catch (_) {}
+  } catch (_) { }
 
   if (themeToggle) {
     themeToggle.addEventListener('click', () => {
@@ -481,10 +481,10 @@
      ------------------------------------------------------------------------ */
   const roleCycler = document.getElementById('roleCycler');
   const ROLES = [
-    'MOBILE APP DEVELOPER',
-    'UNREAL ENGINE GAME DEV',
-    'KOTLIN MULTIPLATFORM',
-    '3D ASSET & UI BUILDER'
+    'BSIT STUDENT & LEARNER',
+    'STILL LEARNING EVERY DAY',
+    'MOBILE & WEB HOBBYIST',
+    'UNREAL & 3D ENTHUSIAST'
   ];
   const SCRAMBLE_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/.';
   let roleIndex = 0;
@@ -526,78 +526,76 @@
      ------------------------------------------------------------------------ */
   const PROJECT_SPECS = {
     tamo: {
-      code: 'PRJ_01 // FLAGSHIP MOBILE · KMP',
+      code: 'PRJ_01 // PERSONAL MOBILE APP · KMP',
       title: 'TAMO — Offline-First Fitness & Bukang-Liwayway',
-      summary: 'Cross-platform Android & iOS fitness companion built with Kotlin Multiplatform and Compose. Combines 156 exercises with 3D form demonstrations, GPS route tracking, and a Philippine mythology endless survival mode.',
+      summary: 'A personal Android & iOS fitness project I\'ve been working on with Kotlin Multiplatform and Compose. It\'s my way of learning cross-platform development while building an offline workout tracker and a small Philippine folklore survival mode.',
       highlights: [
-        '156 exercises with interactive 3D form demonstrations and target muscle highlights.',
-        'FLEX outdoor GPS route tracking, pace splits, route replay, and offline map caching.',
-        'Bukang-Liwayway survival mode featuring Philippine folklore bosses, wardrobe customization, and Bestiary.',
-        '100% offline-first local storage — ad-free, no forced accounts, and privacy-respecting.'
+        '156 exercises with form guides and muscle highlights I\'ve been steadily refining.',
+        'FLEX outdoor GPS route tracking, pace splits, and offline map caching.',
+        'Bukang-Liwayway survival mode inspired by Philippine folklore, with a companion wardrobe.',
+        'Kept 100% offline-first and ad-free with no account required.'
       ],
       tags: ['Kotlin Multiplatform', 'Compose UI', 'Android & iOS', 'GPS / Maps', '3D Form Guides'],
       links: [
-        { label: 'OPEN LIVE WEBSITE ↗', href: 'https://jay-lab27.github.io/tamo/', primary: true },
+        { label: 'VISIT WEBSITE ↗', href: 'https://jay-lab27.github.io/tamo/', primary: true },
         { label: 'VIEW GITHUB REPO ↗', href: 'https://github.com/Jay-lab27/tamo', primary: false }
       ]
     },
     hari: {
-      code: 'PRJ_02 // FLAGSHIP MOBILE · ANDROID',
+      code: 'PRJ_02 // PERSONAL MOBILE APP · ANDROID',
       title: 'HARI — Philippine Commute Companion',
-      summary: 'Built in Daet, Camarines Norte for everyday Philippine commutes. Pairs offline OpenStreetMap + GraphHopper road routing with local fare presets, GPS trip metering, and bilingual EN/FIL commute help.',
+      summary: 'An ongoing Android project I started in Daet, Camarines Norte to help make everyday Philippine commutes a little clearer — with offline OpenStreetMap routing, custom local fare presets, and bilingual English/Filipino help.',
       highlights: [
-        'Offline Philippine map browsing and road routing powered by MapLibre and GraphHopper.',
-        'Real-time GPS distance and running fare estimation with configurable tariff presets.',
-        'English & Filipino commuter guidance with local-first trip history and zero mandatory sign-up.',
-        'Complete legal transparency with dedicated Privacy Policy, Terms, and feedback portal.'
+        'Offline Philippine map browsing and road routing using MapLibre and GraphHopper.',
+        'GPS distance and running fare estimates based on user-configured tariff presets.',
+        'English & Filipino commuter guidance with local-only trip history and no sign-up.',
+        'Always open to commuter feedback through the HARI support portal.'
       ],
       tags: ['Android', 'MapLibre', 'GraphHopper', 'GPS Metering', 'Offline-First'],
       links: [
-        { label: 'OPEN HARI SITE ↗', href: 'https://jay-lab27.github.io/', primary: true },
+        { label: 'VISIT HARI SITE ↗', href: 'https://jay-lab27.github.io/', primary: true },
         { label: 'FEEDBACK PORTAL ↗', href: 'https://jay-lab27.github.io/hari-feedback/', primary: false }
       ]
     },
     specimen: {
-      code: 'PRJ_03 // 3D HORROR GAME · UNREAL ENGINE',
+      code: 'PRJ_03 // INDIE HORROR PROJECT · UNREAL ENGINE',
       title: 'The Specimen — 3D Horror Game',
-      summary: 'An atmospheric 3D survival horror game developed in Unreal Engine, featuring original custom 3D environments, props, and creature/scene assets modeled in Blender and Autodesk 3ds Max.',
+      summary: 'A 3D survival horror game I\'ve been building in Unreal Engine while teaching myself 3D modeling and asset workflows in Blender and Autodesk 3ds Max.',
       highlights: [
-        'Developed in Unreal Engine with real-time dynamic horror lighting, atmospheric fog, and suspenseful pacing.',
-        'Custom 3D assets, horror environment props, and architectural set pieces built from scratch in Blender and 3ds Max.',
-        'Clean FBX / PBR asset pipeline optimized for real-time performance and immersive visual fidelity.',
-        'Designed for tense exploration, sound-driven scares, and dark environmental storytelling.'
+        'Built in Unreal Engine as a hands-on way to learn horror lighting, fog, and Blueprints.',
+        'Practiced creating original 3D props and environment assets in Blender and 3ds Max.',
+        'Learning how to balance atmospheric visuals with smooth real-time performance.',
+        'Still iterating and happy to hear feedback from fellow game dev enthusiasts.'
       ],
       tags: ['Unreal Engine', 'Blender', 'Autodesk 3ds Max', '3D Modeling', 'Horror Game Dev'],
       links: [
-        { label: 'INQUIRE / REQUEST BUILD', href: '#contact', primary: true },
+        { label: 'ASK ABOUT THE PROJECT', href: '#contact', primary: true },
         { label: 'GITHUB PROFILE ↗', href: 'https://github.com/Jay-lab27', primary: false }
       ]
     },
     'hari-feedback': {
       code: 'PRJ_04 // WEB PORTAL',
-      title: 'HARI Feedback & Creator Support Portal',
-      summary: 'Official web portal enabling HARI users to file structured bug reports, request commuter features, and reach the developer directly.',
+      title: 'HARI Feedback & Support Portal',
+      summary: 'A simple web page where HARI testers and commuters can share bug reports, suggestions, or questions.',
       highlights: [
-        'Responsive static web architecture hosted on GitHub Pages for zero-downtime availability.',
-        'Clear bug report guidance capturing device info and reproduction steps without exposing private trips.',
-        'Integrated creator support channels and clean accessibility-focused UI.'
+        'Lightweight static site hosted on GitHub Pages.',
+        'Helps collect device info and reproduction steps while respecting user privacy.'
       ],
       tags: ['JavaScript', 'HTML5', 'CSS3', 'GitHub Pages'],
       links: [
-        { label: 'OPEN LIVE PORTAL ↗', href: 'https://jay-lab27.github.io/hari-feedback/', primary: true },
+        { label: 'OPEN PORTAL ↗', href: 'https://jay-lab27.github.io/hari-feedback/', primary: true },
         { label: 'VIEW GITHUB REPO ↗', href: 'https://github.com/Jay-lab27/hari-feedback', primary: false }
       ]
     },
     payroll: {
       code: 'PRJ_05 // DESKTOP APPLICATION',
       title: 'Payroll Management System',
-      summary: 'End-to-end desktop payroll management application designed to organize employee profiles, attendance calculations, deductions, and payslip generation.',
+      summary: 'A desktop payroll system I built to organize employee lists, attendance records, deductions, and salary calculations.',
       highlights: [
-        'Automated net salary calculations factoring attendance, overtime, and statutory deductions.',
-        'Structured employee records and clean administrative desktop interface.',
-        'Built for reliable local deployment and day-to-day operational clarity.'
+        'Handles basic net pay computation with attendance, overtime, and deductions.',
+        'Great hands-on practice in structuring desktop forms and local records.'
       ],
-      tags: ['Desktop App', 'Payroll Engine', 'Database', 'CRUD'],
+      tags: ['Desktop App', 'Payroll Logic', 'Database', 'CRUD'],
       links: [
         { label: 'VIEW GITHUB REPO ↗', href: 'https://github.com/Jay-lab27/Payroll-Management-System-Done-Desktop-APP', primary: true }
       ]
@@ -605,10 +603,10 @@
     greencalc: {
       code: 'PRJ_06 // COMMISSIONED UTILITY',
       title: 'GreenCalc',
-      summary: 'Commissioned calculator utility engineered for fast formula evaluation and approachable, distraction-free interaction.',
+      summary: 'A small commissioned calculator app I helped build with a clean, straightforward layout.',
       highlights: [
-        'Delivered as a commissioned software project with custom calculation workflows.',
-        'Focused on input clarity, error prevention, and snappy response times.'
+        'Tailored around the requested calculation workflow with clear inputs.',
+        'Helpful experience building software to fit someone else\'s requirements.'
       ],
       tags: ['Commission', 'Desktop Utility', 'UI Design'],
       links: [
@@ -618,10 +616,10 @@
     piecewise: {
       code: 'PRJ_07 // COMMISSIONED MATH TOOL',
       title: 'Piecewise Function Grapher',
-      summary: 'Commissioned mathematical graphing application for defining domain-constrained piecewise equations and inspecting their visual plots.',
+      summary: 'A commissioned math graphing tool I worked on for entering and visualizing multi-interval piecewise functions.',
       highlights: [
-        'Supports conditional sub-functions across distinct numerical intervals.',
-        'Clean coordinate plane rendering with intuitive formula entry for students and educators.'
+        'Plots conditional sub-functions across separate numerical domains.',
+        'Fun exercise in combining math logic with simple visual plotting.'
       ],
       tags: ['Math Plotting', 'Commission', 'Graphing UI'],
       links: [
@@ -629,26 +627,26 @@
       ]
     },
     clothing: {
-      code: 'PRJ_08 // WEB STOREFRONT',
+      code: 'PRJ_08 // WEB PRACTICE',
       title: 'Legitimized Clothing Web',
-      summary: 'Responsive apparel storefront showcasing streetwear collections with clean editorial cards and adaptive mobile layouts.',
+      summary: 'A streetwear storefront practice site built while learning responsive HTML/CSS grids and layouts.',
       highlights: [
-        'Responsive grid system built with semantic HTML5, CSS3, and lightweight JavaScript.',
-        'Live deployment on GitHub Pages for instant browser testing across mobile and desktop.'
+        'Practiced responsive product cards with plain HTML5, CSS3, and JavaScript.',
+        'Hosted on GitHub Pages for easy viewing on desktop and mobile.'
       ],
       tags: ['HTML5', 'CSS3', 'JavaScript', 'Responsive UI'],
       links: [
-        { label: 'OPEN LIVE SITE ↗', href: 'https://jay-lab27.github.io/Legitimized-Clothing-Web/', primary: true },
+        { label: 'OPEN SITE ↗', href: 'https://jay-lab27.github.io/Legitimized-Clothing-Web/', primary: true },
         { label: 'VIEW GITHUB REPO ↗', href: 'https://github.com/Jay-lab27/Legitimized-Clothing-Web', primary: false }
       ]
     },
     'vbnet-db': {
-      code: 'PRJ_09 // DATABASE SYSTEM',
+      code: 'PRJ_09 // SCHOOL PROJECT',
       title: 'VB.NET & MySQL Database System',
-      summary: 'Relational database project connecting a VB.NET desktop client to a normalized MySQL backend for reliable record management.',
+      summary: 'An earlier BSIT database project connecting VB.NET desktop forms to a MySQL backend for basic CRUD practice.',
       highlights: [
-        'Full Create, Read, Update, and Delete workflows with parameterized MySQL queries.',
-        'Clean form validation and relational table integrity designed during BSIT coursework.'
+        'Practiced Create, Read, Update, and Delete queries with MySQL.',
+        'Helped me build my foundations in relational tables and form validation.'
       ],
       tags: ['VB.NET', 'MySQL', 'SQL', 'Desktop CRUD'],
       links: [
@@ -776,11 +774,12 @@
   function updateInspector(tile) {
     if (!tile) return;
     const name = tile.getAttribute('data-skill') || '';
-    const level = parseInt(tile.getAttribute('data-level') || '85', 10);
+    const level = parseInt(tile.getAttribute('data-level') || '65', 10);
+    const stage = tile.getAttribute('data-stage') || 'LEARNING';
     const note = tile.getAttribute('data-note') || '';
 
     if (inspectorTitle) inspectorTitle.textContent = name;
-    if (inspectorPct) inspectorPct.textContent = `${level}%`;
+    if (inspectorPct) inspectorPct.textContent = stage;
     if (inspectorNote) inspectorNote.textContent = note;
 
     if (skillDialArc) {
@@ -848,7 +847,7 @@
       if (!user || typeof user.public_repos !== 'number') return;
       if (ghRepoCount) ghRepoCount.textContent = String(user.public_repos).padStart(2, '0');
       if (ghStatusText) {
-        ghStatusText.textContent = `Live sync: ${user.public_repos} public repositories on github.com/${user.login}.`;
+        ghStatusText.textContent = `${user.public_repos} public repos on github.com/${user.login} — personal builds, school work, and practice.`;
       }
     })
     .catch(() => {
