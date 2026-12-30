@@ -838,8 +838,22 @@
     });
 
   /* ------------------------------------------------------------------------
-     12. COPY EMAIL ACTION
+     12. OPERATOR PHOTO MONO FILTER & COPY EMAIL ACTION
      ------------------------------------------------------------------------ */
+  const photoFilterBtn = document.getElementById('photoFilterBtn');
+  const operatorPhotoFrame = document.getElementById('operatorPhotoFrame');
+
+  if (photoFilterBtn && operatorPhotoFrame) {
+    photoFilterBtn.addEventListener('click', () => {
+      const isMono = operatorPhotoFrame.classList.toggle('is-mono');
+      photoFilterBtn.classList.toggle('is-active', isMono);
+      photoFilterBtn.setAttribute('aria-pressed', String(isMono));
+      photoFilterBtn.textContent = isMono ? 'COLOR' : 'N-MONO';
+      playTick(isMono ? 600 : 780, 0.03);
+      showToast(`OPERATOR CAM // ${isMono ? 'NOTHING MONO' : 'TRUE COLOR'}`);
+    });
+  }
+
   const copyEmailBtn = document.getElementById('copyEmailBtn');
   const copyEmailLabel = document.getElementById('copyEmailLabel');
 

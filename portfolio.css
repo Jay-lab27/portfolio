@@ -663,6 +663,68 @@ button {
   color: var(--text-secondary);
 }
 
+.hero-profile-row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.hero-avatar-wrap {
+  position: relative;
+  width: 82px;
+  height: 82px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  padding: 4px;
+  display: grid;
+  place-items: center;
+  transition: transform 0.25s var(--ease-out);
+}
+
+.hero-avatar-wrap:hover {
+  transform: scale(1.05);
+}
+
+.hero-avatar {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 50%;
+  border: 2px solid var(--surface);
+  display: block;
+  background: var(--surface-2);
+}
+
+.hero-avatar-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px dashed var(--border-strong);
+  animation: slowSpin 26s linear infinite;
+  pointer-events: none;
+}
+
+.hero-avatar-wrap:hover .hero-avatar-ring {
+  border-color: var(--signal);
+}
+
+.hero-avatar-led {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--ok);
+  border: 2.5px solid var(--surface);
+  box-shadow: 0 0 8px rgba(34, 197, 94, 0.7);
+}
+
+@keyframes slowSpin {
+  to { transform: rotate(360deg); }
+}
+
 .ndot-eyebrow {
   margin: 0 0 8px;
   font-family: var(--font-ndot);
@@ -1460,15 +1522,118 @@ button {
    ========================================================================== */
 .about-grid {
   display: grid;
-  grid-template-columns: 1.08fr 0.92fr;
+  grid-template-columns: 1.15fr 0.85fr;
   gap: 18px;
 }
 
+.about-top-row {
+  display: grid;
+  grid-template-columns: 186px 1fr;
+  gap: 22px;
+  align-items: start;
+  margin-bottom: 14px;
+}
+
+.operator-photo-card {
+  margin: 0;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 10px;
+}
+
+.operator-frame {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  aspect-ratio: 1 / 1;
+  background: #141418;
+  border: 1px solid var(--border);
+}
+
+.operator-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  transition: filter 0.35s var(--ease-out), transform 0.45s var(--ease-out);
+}
+
+.operator-frame:hover .operator-photo {
+  transform: scale(1.03);
+}
+
+.operator-frame.is-mono .operator-photo {
+  filter: grayscale(100%) contrast(1.14);
+}
+
+.reticle {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-color: rgba(255, 255, 255, 0.8);
+  border-style: solid;
+  pointer-events: none;
+}
+
+.reticle-tl { top: 8px; left: 8px; border-width: 1.5px 0 0 1.5px; }
+.reticle-tr { top: 8px; right: 8px; border-width: 1.5px 1.5px 0 0; }
+.reticle-bl { bottom: 8px; left: 8px; border-width: 0 0 1.5px 1.5px; }
+.reticle-br { bottom: 8px; right: 8px; border-width: 0 1.5px 1.5px 0; }
+
+.photo-tag {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.72);
+  color: #f5f5f7;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  backdrop-filter: blur(6px);
+}
+
+.photo-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 9px;
+  padding-inline: 2px;
+}
+
+.photo-filter-btn {
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--text-secondary);
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.photo-filter-btn:hover {
+  border-color: var(--text);
+  color: var(--text);
+}
+
+.photo-filter-btn.is-active {
+  background: var(--signal);
+  border-color: var(--signal);
+  color: #ffffff;
+}
+
 .about-headline {
-  margin: 12px 0 14px;
+  margin: 8px 0 12px;
   font-family: var(--font-heading);
-  font-size: clamp(21px, 2.5vw, 27px);
-  line-height: 1.25;
+  font-size: clamp(20px, 2.3vw, 25px);
+  line-height: 1.24;
 }
 
 .about-card p {
@@ -1883,6 +2048,14 @@ button {
     padding: 22px;
   }
 
+  .about-top-row {
+    grid-template-columns: 1fr;
+  }
+
+  .operator-photo-card {
+    max-width: 240px;
+  }
+
   .social-grid {
     grid-template-columns: 1fr;
   }
@@ -1948,6 +2121,25 @@ button {
 
   .qs-tiles {
     grid-template-columns: 1fr;
+  }
+
+  .hero-profile-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .hero-avatar-wrap {
+    width: 72px;
+    height: 72px;
+  }
+
+  .about-top-row {
+    grid-template-columns: 1fr;
+  }
+
+  .operator-photo-card {
+    max-width: 240px;
   }
 }
 

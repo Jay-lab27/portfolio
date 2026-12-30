@@ -10,6 +10,7 @@
   <meta property="og:description" content="Offline-first Android &amp; KMP apps, desktop tools, and responsive web interfaces by Jayriec W. Yet (BIT DevWork)." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://jay-lab27.github.io/portfolio/" />
+  <meta property="og:image" content="https://jay-lab27.github.io/portfolio/assets/jayriec-portrait.jpg" />
   <link rel="canonical" href="https://jay-lab27.github.io/portfolio/" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23000000'/%3E%3Ccircle cx='10' cy='10' r='2.2' fill='%23f5f5f7'/%3E%3Ccircle cx='16' cy='10' r='2.2' fill='%23f5f5f7'/%3E%3Ccircle cx='22' cy='10' r='2.2' fill='%23f5f5f7'/%3E%3Ccircle cx='16' cy='16' r='2.2' fill='%23f5f5f7'/%3E%3Ccircle cx='10' cy='22' r='2.2' fill='%23f5f5f7'/%3E%3Ccircle cx='16' cy='22' r='2.2' fill='%23f5f5f7'/%3E%3Ccircle cx='22' cy='22' r='2.4' fill='%23d71921'/%3E%3C/svg%3E" />
 
@@ -108,10 +109,19 @@
             </div>
 
             <div class="hero-title-block">
-              <p class="ndot-eyebrow">HELLO, WORLD — I AM</p>
-              <h1 class="hero-name">
-                JAYRIEC W. YET<span class="accent-period">.</span>
-              </h1>
+              <div class="hero-profile-row">
+                <a href="#about" class="hero-avatar-wrap" aria-label="View Jayriec W. Yet profile">
+                  <img src="assets/jayriec-portrait.jpg" alt="Jayriec W. Yet" class="hero-avatar" width="84" height="84" />
+                  <span class="hero-avatar-ring" aria-hidden="true"></span>
+                  <span class="hero-avatar-led" aria-hidden="true"></span>
+                </a>
+                <div>
+                  <p class="ndot-eyebrow">HELLO, WORLD — I AM</p>
+                  <h1 class="hero-name">
+                    JAYRIEC W. YET<span class="accent-period">.</span>
+                  </h1>
+                </div>
+              </div>
               <div class="role-ticker" aria-live="polite">
                 <span class="ticker-prefix">&gt;_</span>
                 <span id="roleCycler" class="ticker-text">MOBILE APP DEVELOPER</span>
@@ -610,15 +620,33 @@
 
         <div class="about-grid">
           <article class="os-card about-card spotlight-card" data-reveal>
-            <div class="kicker"><span class="red-dot"></span>BIO_LOG // CNSC BSIT</div>
-            <h3 class="about-headline">Turning everyday Philippine problems &amp; bold ideas into offline-first software.</h3>
-            <p>
-              I'm <strong>Jayriec W. Yet</strong>, a Bachelor of Science in Information Technology student at
-              <strong>Camarines Norte State College</strong> and the independent developer behind
-              <strong>BIT DevWork</strong>. I love crafting interfaces that feel intentional, responsive, and human —
-              whether that's helping commuters navigate local fares in <strong>HARI</strong> or blending fitness
-              tracking with Philippine folklore in <strong>TAMO</strong>.
-            </p>
+            <div class="about-top-row">
+              <figure class="operator-photo-card">
+                <div class="operator-frame" id="operatorPhotoFrame">
+                  <img src="assets/jayriec-portrait.jpg" alt="Jayriec W. Yet portrait" class="operator-photo" width="320" height="320" loading="lazy" />
+                  <span class="reticle reticle-tl" aria-hidden="true"></span>
+                  <span class="reticle reticle-tr" aria-hidden="true"></span>
+                  <span class="reticle reticle-bl" aria-hidden="true"></span>
+                  <span class="reticle reticle-br" aria-hidden="true"></span>
+                  <span class="photo-tag">ID // JWY-027</span>
+                </div>
+                <figcaption class="photo-bar">
+                  <span class="mono-dim">OPERATOR CAM</span>
+                  <button type="button" class="photo-filter-btn" id="photoFilterBtn" aria-pressed="false">N-MONO</button>
+                </figcaption>
+              </figure>
+              <div class="about-intro-copy">
+                <div class="kicker"><span class="red-dot"></span>BIO_LOG // CNSC BSIT</div>
+                <h3 class="about-headline">Turning everyday Philippine problems &amp; bold ideas into offline-first software.</h3>
+                <p>
+                  I'm <strong>Jayriec W. Yet</strong>, a Bachelor of Science in Information Technology student at
+                  <strong>Camarines Norte State College</strong> and the independent developer behind
+                  <strong>BIT DevWork</strong>. I love crafting interfaces that feel intentional, responsive, and human —
+                  whether that's helping commuters navigate local fares in <strong>HARI</strong> or blending fitness
+                  tracking with Philippine folklore in <strong>TAMO</strong>.
+                </p>
+              </div>
+            </div>
             <p>
               My engineering philosophy leans into <strong>privacy-first, offline-capable software</strong> with zero
               unnecessary bloat and tactile visual polish.
