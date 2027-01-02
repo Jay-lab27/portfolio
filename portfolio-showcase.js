@@ -100,6 +100,9 @@
     const buttons = [...preview.querySelectorAll('.preview-controls button')];
     buttons.forEach(button => button.addEventListener('click', () => {
       if (!image || button.getAttribute('aria-pressed') === 'true') return;
+      const secondary = preview.querySelector('.secondary-screen img');
+      const next = buttons[(buttons.indexOf(button) + 1) % buttons.length];
+      if (secondary && next) { secondary.src = next.dataset.image; secondary.alt = next.dataset.alt; }
       image.src = button.dataset.image;
       image.alt = button.dataset.alt;
       if (caption) caption.textContent = button.textContent;

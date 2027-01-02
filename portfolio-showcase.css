@@ -297,3 +297,75 @@
 .clothing-preview { display:block; overflow:hidden; border:1px solid var(--border); border-radius:12px; background:#171916; }
 .clothing-preview img { width:100%; height:auto; display:block; }
 .clothing-preview:hover { border-color:#d71921; }
+
+/* Featured projects */
+.projects-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  align-items: stretch;
+}
+.projects-grid > .project-card { grid-column: auto; min-width: 0; }
+.projects-grid .showcase-card {
+  display: flex; flex-direction: column; gap: 12px;
+  padding: clamp(14px, 2vw, 22px);
+}
+.projects-grid .showcase-card.is-filtered-out { display: none; }
+.showcase-card .project-details { align-self: stretch; gap: 10px; order: 2; }
+.showcase-card > .project-visual,
+.showcase-card > .clothing-preview {
+  order: 1; width: 100%; height: 302px; min-height: 0;
+  border: 1px solid var(--border); border-radius: 14px; overflow: hidden;
+}
+.showcase-card .app-preview {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 10px; gap: 6px;
+}
+.showcase-card .preview-screen {
+  width: 105px; height: 233px; flex: 0 0 auto;
+  border-width: 3px; border-radius: 12px;
+  box-shadow: 0 10px 22px #0007, 0 0 0 1px #ffffff36;
+}
+.showcase-card .preview-caption { font-size: 9px; }
+.showcase-card .preview-controls { gap: 4px; }
+.showcase-card .preview-controls button { padding: 4px 8px; font-size: 9px; }
+.showcase-card .specimen-image,
+.showcase-card .clothing-preview {
+  display: flex; align-items: center; justify-content: center;
+  position: relative; background: #101114; aspect-ratio: auto;
+}
+.showcase-card .specimen-image img,
+.showcase-card .clothing-preview img {
+  width: 100%; height: 100%; object-fit: contain; display: block;
+}
+.showcase-card > .project-top { order: 2; }
+.showcase-card > .project-title,
+.showcase-card > .project-desc,
+.showcase-card > .tag-row,
+.showcase-card > .project-actions { order: 2; }
+.showcase-card .project-title { font-size: clamp(18px, 1.7vw, 23px); }
+.showcase-card .project-desc { font-size: 14px; line-height: 1.55; flex: 0 0 auto; }
+.showcase-card .project-top { flex-wrap: wrap; gap: 6px; }
+.showcase-card .project-actions { padding-top: 2px; }
+.showcase-card .tech-tag { font-size: 10px; }
+@media (max-width: 760px) {
+  .projects-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .projects-grid .showcase-card { padding: 14px; }
+  .showcase-card > .project-visual, .showcase-card > .clothing-preview { height: 274px; }
+  .showcase-card .preview-screen { width: 92px; height: 204px; }
+  .showcase-card .project-title { font-size: 19px; }
+  .showcase-card .project-actions .btn-card, .showcase-card .preview-controls button { min-height: 36px; }
+}
+
+.showcase-card > .project-visual, .showcase-card > .clothing-preview { height: 330px; }
+.showcase-card .app-preview {
+  display: grid; grid-template-columns: auto auto; align-content: center; justify-content: center;
+  align-items: center; column-gap: 12px; row-gap: 6px;
+}
+.showcase-card .preview-screen { width: 118px; height: 262px; }
+.showcase-card .secondary-screen { width: 101px; height: 224px; align-self: end; opacity: .92; }
+.showcase-card .preview-caption, .showcase-card .preview-controls { grid-column: 1 / -1; justify-self: center; }
+@media (max-width: 760px) {
+  .showcase-card > .project-visual, .showcase-card > .clothing-preview { height: 274px; }
+  .showcase-card .preview-screen { width: 92px; height: 204px; }
+  .showcase-card .secondary-screen { width: 78px; height: 173px; }
+}
