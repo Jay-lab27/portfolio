@@ -628,10 +628,10 @@
     },
     clothing: {
       code: 'PRJ_08 // WEB PRACTICE',
-      title: 'Legitimized Clothing Web',
-      summary: 'A streetwear storefront practice site built while learning responsive HTML/CSS grids and layouts.',
+      title: 'Legitimize Clothing',
+      summary: 'A responsive streetwear storefront with a searchable catalog, product options and a local shopping bag.',
       highlights: [
-        'Practiced responsive product cards with plain HTML5, CSS3, and JavaScript.',
+        'Built a responsive catalog with category filters, search and product selection.',
         'Hosted on GitHub Pages for easy viewing on desktop and mobile.'
       ],
       tags: ['HTML5', 'CSS3', 'JavaScript', 'Responsive UI'],
